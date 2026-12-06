@@ -1,21 +1,32 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { seasons } from '../data/portfolio';
+import { experience, seasons } from '../data/portfolio';
 import { EASE, SectionHeading } from './fx';
 import EpisodeCard from './EpisodeCard';
 import { RailButtons } from './Rail';
 
 export default function Seasons() {
-  const [active, setActive] = useState(seasons.length - 2);
+  const [active, setActive] = useState(2);
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({
+    approtech: true,
+    proeduvate: true,
+    'tamilan-skills': false,
+    codomax: false,
+    interncircle: false,
+  });
   const season = seasons[active];
   const rail = useRef<HTMLDivElement>(null);
+
+  const toggle = (id: string) => {
+    setExpanded((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <>
       <SectionHeading
         kicker={`${seasons.length} Seasons`}
         title="My Journey"
-        aside={<p className="max-w-xs text-sm text-mist">Every stage of the resume, told as a season — select one to see its episodes.</p>}
+        aside={<p className="max-w-xs text-sm text-mist">Explore the series by season or expand any internship below for full project responsibilities.</p>}
       />
 
       {/* season selector */}
@@ -68,6 +79,125 @@ export default function Seasons() {
           </div>
         </motion.div>
       </AnimatePresence>
+
+      {/* Expandable Internship Timeline */}
+      <div className="gutter mt-10">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">Experience Timeline</p>
+            <h3 className="mt-1 font-sans text-xl font-semibold text-bone sm:text-2xl">
+              Internships <span className="text-mist">· {experience.length} roles</span>
+            </h3>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setExpanded(Object.fromEntries(experience.map((e) => [e.id, true])))}
+              className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-mist transition hover:border-white/40 hover:text-bone"
+            >
+              Expand all
+            </button>
+            <button
+              type="button"
+              onClick={() => setExpanded(Object.fromEntries(experience.map((e) => [e.id, false])))}
+              className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-mist transition hover:border-white/40 hover:text-bone"
+            >
+              Collapse all
+            </button>
+          </div>
+        </div>
+
+        <div className="relative space-y-4 before:absolute before:bottom-6 before:left-4 before:top-6 before:hidden before:w-px before:bg-white/10 sm:pl-10 sm:before:block">
+          {experience.map((exp, idx) => {
+            const isOpen = !!expanded[exp.id];
+            return (
+              <motion.article
+                key={exp.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-5% 0px' }}
+                transition={{ duration: 0.55, delay: idx * 0.05, ease: EASE }}
+                className="relative rounded-2xl bg-ink-2 ring-1 ring-white/10 transition hover:ring-white/20"
+              >
+                <span
+                  aria-hidden
+                  className={`absolute -left-[30px] top-7 hidden h-3 w-3 rounded-full ring-4 ring-ink sm:block ${
+                    exp.status === 'Ongoing' ? 'bg-amber-400' : 'bg-crimson'
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={() => toggle(exp.id)}
+                  aria-expanded={isOpen}
+                  className="flex w-full flex-wrap items-center justify-between gap-3 p-5 text-left sm:p-6"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-smoke">0{idx + 1}</span>
+                      <h4 className="font-display text-2xl leading-none tracking-wide text-bone sm:text-3xl">{exp.company}</h4>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          exp.status === 'Ongoing'
+                            ? 'bg-amber-400/15 text-amber-300 ring-1 ring-amber-400/30'
+                            : 'bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/30'
+                        }`}
+                      >
+                        {exp.status}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-sm font-medium text-crimson-2">{exp.role}</p>
+                    <p className="mt-1 text-xs text-mist">{exp.summary}</p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs font-medium text-mist">{exp.period}</span>
+                    <span
+                      aria-hidden
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-xs text-bone transition"
+                    >
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </div>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.35, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="grid gap-4 border-t border-white/10 p-5 sm:p-6 md:grid-cols-2">
+                        {exp.projects.map((proj) => (
+                          <div key={proj.title} className="rounded-xl bg-ink/80 p-4 ring-1 ring-white/[0.07]">
+                            <h5 className="text-sm font-semibold text-bone">{proj.title}</h5>
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {proj.stack.map((tech) => (
+                                <span key={tech} className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-[11px] text-mist">
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                            <ul className="mt-3 space-y-1.5">
+                              {proj.points.map((pt) => (
+                                <li key={pt} className="flex gap-2 text-xs leading-relaxed text-bone/80">
+                                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
+                                  <span>{pt}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.article>
+            );
+          })}
+        </div>
+      </div>
     </>
   );
 }

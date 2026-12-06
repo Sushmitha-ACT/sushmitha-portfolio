@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 import { achievements, certifications, education, experience, profile, projects, skillCategories } from '../data/portfolio';
 import { EASE, Magnetic, SectionHeading } from './fx';
 
-/** THE FULL STORY — a designed resume preview plus view / download actions. */
+/** THE FULL STORY — a designed resume preview plus PDF view / download actions. */
 export default function ResumeSection({ onView }: { onView: () => void }) {
   return (
     <>
-      <SectionHeading kicker="The screenplay" title="The Full Story" />
+      <SectionHeading kicker="The Screenplay" title="The Full Story" />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
         <motion.div
           initial={{ opacity: 0, y: 60, rotateX: 10 }}
@@ -20,9 +20,9 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
         </motion.div>
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-serif text-3xl italic leading-tight text-bone">Every episode, on one page.</p>
+          <p className="font-serif text-3xl italic leading-tight text-bone">Every internship, project, and credential.</p>
           <p className="mt-3 text-sm leading-relaxed text-mist">
-            Education, training, projects, achievements and {certifications.length} certifications — view it here or take a copy with you.
+            Education, {experience.length} internships, {projects.length} projects, and {certifications.length} certifications — view the original PDF or download a copy.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Magnetic className="w-full">
@@ -38,7 +38,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
             <Magnetic className="w-full">
               <a
                 href={profile.resumePdf}
-                download="Sushmita_Dasari_Resume.pdf"
+                download={profile.resumeFileName}
                 data-cursor="link"
                 className="glass flex min-h-12 w-full items-center justify-center gap-2 rounded-md px-6 text-[15px] font-semibold text-bone transition hover:bg-white/15"
               >
@@ -48,8 +48,8 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
           </div>
           <dl className="mt-8 grid grid-cols-3 gap-px overflow-hidden rounded-xl bg-white/10 text-center">
             {[
-              { v: education[0].score.replace('CGPA ', ''), k: 'CGPA' },
-              { v: String(projects.length), k: 'Originals' },
+              { v: '9.0', k: 'CGPA' },
+              { v: String(projects.length), k: 'Projects' },
               { v: String(certifications.length), k: 'Certs' },
             ].map((s) => (
               <div key={s.k} className="bg-ink-2 px-2 py-4">
@@ -64,12 +64,11 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
   );
 }
 
-/** On phones the sheet starts as a teaser so the page keeps its pace; desktop shows it in full. */
 function CollapsibleSheet() {
   const [open, setOpen] = useState(false);
   return (
     <div className="relative">
-      <div className={`overflow-hidden transition-[max-height] duration-700 ease-[var(--ease-cine)] md:max-h-none ${open ? 'max-h-[4000px]' : 'max-h-[560px]'}`}>
+      <div className={`overflow-hidden transition-[max-height] duration-700 ease-[var(--ease-cine)] md:max-h-none ${open ? 'max-h-[5500px]' : 'max-h-[560px]'}`}>
         <ResumeSheet />
       </div>
       {!open && (
@@ -89,16 +88,20 @@ function H({ children }: { children: string }) {
 
 export function ResumeSheet() {
   return (
-    <article className="relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#121218,#0c0c11)] p-6 ring-1 ring-white/10 sm:p-10">
+    <article className="relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#12141e,#0b0c12)] p-6 ring-1 ring-white/10 sm:p-10">
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-crimson-2/70 to-transparent" />
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
         <div>
-          <p className="text-[10px] font-bold tracking-[0.34em] text-smoke">STARRING</p>
-          <h3 className="mt-1 font-display text-[clamp(1.9rem,4.4vw,3.2rem)] leading-[0.9] tracking-wide text-bone">{profile.fullName}</h3>
+          <p className="text-[10px] font-bold tracking-[0.34em] text-smoke">{profile.careerTarget.toUpperCase()}</p>
+          <h3 className="mt-1 font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[0.9] tracking-wide text-bone">{profile.fullName}</h3>
+          <p className="mt-1 text-xs text-mist">{profile.location}</p>
         </div>
         <div className="text-xs leading-relaxed text-mist sm:text-right">
           <a href={`mailto:${profile.email}`} className="block hover:text-bone">
             {profile.email}
+          </a>
+          <a href={`tel:${profile.phone.replace(/\s+/g, '')}`} className="block hover:text-bone">
+            {profile.phone}
           </a>
           <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="hover:text-bone">
             LinkedIn ↗
@@ -110,48 +113,57 @@ export function ResumeSheet() {
         </div>
       </header>
 
-      <div className="grid gap-x-10 md:grid-cols-[1.4fr_1fr]">
+      <div className="grid gap-x-10 md:grid-cols-[1.45fr_1fr]">
         <div>
           <H>Education</H>
           {education.map((e) => (
             <div key={e.school} className="mb-4">
               <div className="flex flex-wrap justify-between gap-x-3">
-                <p className="text-sm font-semibold text-bone">
-                  {e.school}, {e.place}
-                </p>
+                <p className="text-sm font-semibold text-bone">{e.school}</p>
                 <p className="text-xs text-smoke">{e.period}</p>
               </div>
               <p className="text-xs text-mist">
-                {e.degree} · <span className="text-bone/80">{e.score}</span>
+                {e.degree} · <span className="text-bone/85">{e.score}</span>
               </p>
             </div>
           ))}
 
-          <H>Work Experience</H>
-          {experience.map((x) => (
-            <div key={x.company}>
-              <div className="flex flex-wrap justify-between gap-x-3">
-                <p className="text-sm font-semibold text-bone">
-                  {x.company} — {x.role}
-                </p>
-                <p className="text-xs text-smoke">{x.period}</p>
-              </div>
-              <ul className="mt-2 space-y-1.5">
-                {x.points.map((p) => (
-                  <li key={p} className="flex gap-2 text-xs leading-relaxed text-mist">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
-                    {p}
-                  </li>
+          <H>Internship Experience</H>
+          <div className="space-y-4">
+            {experience.map((x) => (
+              <div key={x.id}>
+                <div className="flex flex-wrap justify-between gap-x-3">
+                  <p className="text-sm font-semibold text-bone">
+                    {x.company} — {x.role}
+                  </p>
+                  <p className="text-xs text-smoke">{x.period}</p>
+                </div>
+                {x.projects.map((p) => (
+                  <div key={p.title} className="mt-2">
+                    <p className="text-xs font-semibold text-bone/90">
+                      {p.title} <span className="font-normal text-smoke">({p.stack.join(', ')})</span>
+                    </p>
+                    <ul className="mt-1 space-y-1">
+                      {p.points.map((pt) => (
+                        <li key={pt} className="flex gap-2 text-xs leading-relaxed text-mist">
+                          <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson-2" />
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
-            </div>
-          ))}
+              </div>
+            ))}
+          </div>
 
           <H>Projects</H>
           {projects.map((p) => (
             <div key={p.id} className="mb-3">
               <div className="flex flex-wrap justify-between gap-x-3">
-                <p className="text-sm font-semibold text-bone">{p.title}</p>
+                <p className="text-sm font-semibold text-bone">
+                  {p.title} <span className="text-xs font-normal text-smoke">({p.status})</span>
+                </p>
                 <p className="text-xs text-smoke">{p.year}</p>
               </div>
               <p className="text-xs text-mist">{p.stack.join(', ')}</p>
@@ -160,17 +172,17 @@ export function ResumeSheet() {
         </div>
 
         <div>
-          <H>Skills</H>
+          <H>Technical Skills</H>
           <div className="space-y-2">
             {skillCategories.map((c) => (
               <p key={c.id} className="text-xs leading-relaxed text-mist">
                 <span className="font-semibold text-bone">{c.title}: </span>
-                {c.skills.map((s) => s.name).join(', ')}
+                {c.skills.map((s) => (s.note ? `${s.name} (${s.note})` : s.name)).join(', ')}
               </p>
             ))}
           </div>
 
-          <H>Achievements</H>
+          <H>Highlights &amp; Hackathons</H>
           <ul className="space-y-2">
             {achievements.map((a) => (
               <li key={a.id} className="text-xs leading-relaxed text-mist">
@@ -183,11 +195,13 @@ export function ResumeSheet() {
           </ul>
 
           <H>Certifications</H>
-          <p className="text-xs leading-relaxed text-mist">
-            {Array.from(new Set(certifications.map((c) => c.issuer)))
-              .map((iss) => `${iss}: ${certifications.filter((c) => c.issuer === iss).map((c) => c.name).join(', ')}`)
-              .join(' · ')}
-          </p>
+          <ul className="space-y-1.5">
+            {certifications.map((c) => (
+              <li key={`${c.issuer}-${c.name}`} className="text-xs leading-relaxed text-mist">
+                <span className="font-semibold text-bone">{c.issuer}</span> — {c.name}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </article>

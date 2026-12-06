@@ -7,7 +7,7 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
   const [season, ep] = episode.code.split(' ');
   return (
     <motion.article
-      className="w-[80vw] shrink-0 snap-start sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[26vw]"
+      className="w-[82vw] shrink-0 snap-start sm:w-[52vw] md:w-[38vw] lg:w-[30vw] xl:w-[27vw]"
       initial={{ opacity: 0, y: 30, rotateY: -8 }}
       animate={{ opacity: 1, y: 0, rotateY: 0 }}
       transition={{ duration: 0.7, delay: index * 0.1, ease: EASE }}
@@ -20,18 +20,22 @@ export default function EpisodeCard({ episode, index }: { episode: Episode; inde
                 <span className="absolute -bottom-6 right-2 font-display text-[7.5rem] leading-none text-white/[0.09]">{ep}</span>
               </PosterBackdrop>
             </div>
-            <div className="absolute left-4 top-4 flex items-center gap-2">
-              <span className="rounded bg-black/50 px-2 py-0.5 text-[10px] font-bold tracking-[0.2em] text-bone backdrop-blur">{season}</span>
-              <span className="text-[10px] font-bold tracking-[0.2em] text-bone/80">EPISODE {ep.replace('E', '')}</span>
+            <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="rounded bg-black/55 px-2 py-0.5 text-[10px] font-bold tracking-[0.2em] text-bone backdrop-blur">{season}</span>
+                <span className="text-[10px] font-bold tracking-[0.2em] text-bone/80">EPISODE {ep.replace('E', '')}</span>
+              </div>
+              <span className="rounded-full border border-white/25 bg-black/50 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-bone backdrop-blur">
+                {episode.statusBadge}
+              </span>
             </div>
-            <h4 className="absolute bottom-4 left-4 right-4 font-display text-3xl leading-none tracking-wide text-bone [transform:translateZ(30px)] sm:text-4xl">{episode.title}</h4>
+            <h4 className="absolute bottom-4 left-4 right-4 font-display text-3xl leading-none tracking-wide text-bone [transform:translateZ(30px)] sm:text-4xl">
+              {episode.title}
+            </h4>
           </div>
           <div className="flex flex-1 flex-col p-4">
             <div className="mb-2 flex items-center justify-between text-[11px] text-smoke">
               <span className="font-semibold text-mist">{episode.runtime}</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 text-[10px] text-bone transition group-hover:border-bone group-hover:bg-bone group-hover:text-ink">
-                ▶
-              </span>
             </div>
             <p className="text-sm leading-relaxed text-bone/80">{episode.description}</p>
             <div className="mt-auto flex flex-wrap gap-1.5 pt-4">

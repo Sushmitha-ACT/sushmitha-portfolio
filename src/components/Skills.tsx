@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { skillCategories, skillEvidence, type Skill } from '../data/portfolio';
 import { EASE, SectionHeading } from './fx';
 
-const HUES = ['#ff3d5a', '#4cc9ff', '#46e3a8', '#ffb547', '#b98bff', '#ff8a5c', '#7ee0ff'];
+const HUES = ['#fb7185', '#38bdf8', '#34d399', '#fbbf24', '#a78bfa'];
 
 export default function Skills() {
   const [cat, setCat] = useState(0);
@@ -12,10 +12,13 @@ export default function Skills() {
 
   return (
     <>
-      <SectionHeading kicker="Genres" title="My Skill Universe" aside={<p className="max-w-xs text-sm text-mist">Hover or tap a skill to see where it shows up across projects and certifications.</p>} />
+      <SectionHeading
+        kicker="Technical Skills"
+        title="My Skill Universe"
+        aside={<p className="max-w-xs text-sm text-mist">Hover or tap any skill card to see where it was applied across projects and internships.</p>}
+      />
 
-      <div className="gutter grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14">
-        {/* genre list */}
+      <div className="gutter grid gap-8 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-14">
         <div className="rail -mx-[var(--gutter)] flex gap-2 overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0" role="tablist" aria-label="Skill categories">
           {skillCategories.map((c, i) => (
             <button
@@ -36,7 +39,6 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* skill cards */}
         <div className="min-h-[340px]">
           <AnimatePresence mode="wait">
             <motion.div key={category.id} initial="hidden" animate="show" exit="exit" transition={{ staggerChildren: 0.05 }}>
@@ -48,7 +50,7 @@ export default function Skills() {
               </motion.p>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                 {category.skills.map((s) => (
-                  <SkillCard key={s.name} skill={s} hue={hue} />
+                  <SkillCard key={`${category.id}-${s.name}`} skill={s} hue={hue} />
                 ))}
               </div>
             </motion.div>
@@ -75,24 +77,24 @@ function SkillCard({ skill, hue }: { skill: Skill; hue: string }) {
         show: { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', transition: { duration: 0.55, ease: EASE } },
         exit: { opacity: 0, y: -12, transition: { duration: 0.2 } },
       }}
-      whileHover={{ y: -6 }}
+      whileHover={{ y: -5 }}
       className="group relative flex min-h-[148px] flex-col overflow-hidden rounded-xl bg-ink-2 p-4 text-left ring-1 ring-white/10 transition-shadow duration-500 hover:ring-white/20"
-      style={{ boxShadow: open ? `0 18px 50px -12px ${hue}55, 0 0 0 1px ${hue}66` : undefined }}
+      style={{ boxShadow: open ? `0 16px 40px -12px ${hue}44, 0 0 0 1px ${hue}55` : undefined }}
     >
-      <div aria-hidden className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition duration-500 group-hover:opacity-60" style={{ background: hue }} />
+      <div aria-hidden className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-0 blur-2xl transition duration-500 group-hover:opacity-50" style={{ background: hue }} />
       <motion.span
         className="relative flex h-12 w-12 items-center justify-center rounded-lg font-display text-2xl tracking-wide"
         style={{ background: `${hue}1f`, color: hue, boxShadow: `inset 0 0 0 1px ${hue}55` }}
-        animate={open ? { rotate: [0, -8, 8, 0], scale: 1.08 } : { rotate: 0, scale: 1 }}
-        transition={{ duration: 0.5 }}
+        animate={open ? { scale: 1.06 } : { scale: 1 }}
+        transition={{ duration: 0.35 }}
         aria-hidden
       >
         {skill.mono}
       </motion.span>
-      <span className="relative mt-4 flex items-center gap-2 text-[15px] font-semibold text-bone">
+      <span className="relative mt-4 flex flex-wrap items-center gap-2 text-[15px] font-semibold text-bone">
         {skill.name}
         {skill.note && (
-          <span className="rounded px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-ink" style={{ background: hue }}>
+          <span className="rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-ink" style={{ background: hue }}>
             {skill.note}
           </span>
         )}

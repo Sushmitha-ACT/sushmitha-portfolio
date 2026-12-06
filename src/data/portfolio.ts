@@ -1,171 +1,421 @@
 /**
- * Central portfolio data — generated from Sushmita's resume (Sushmita_dasari.pdf).
- * Every fact on the site comes from this file. Update it here and the whole site follows.
- * Nothing here should be added unless it appears on the resume.
+ * Central portfolio data — generated strictly from Sushmitha P's updated resume PDF.
+ * Every personal detail, education record, internship, project, skill, and certification lives here.
  */
 
 export type Palette = { from: string; via: string; to: string; accent: string };
 
 export const profile = {
-  fullName: 'Dasari Venkata Ratna Sri Sushmita',
-  displayName: 'Sushmita Dasari',
-  firstName: 'SUSHMITA',
+  fullName: 'Sushmitha P',
+  displayName: 'Sushmitha P',
+  firstName: 'SUSHMITHA',
+  lastName: 'P',
+  monogram: 'SP',
   seriesTag: 'THE SERIES',
-  /** Fictional studio card shown at the very start of the opening sequence. */
-  originalLabel: 'A DASARI ORIGINAL',
-  role: 'Full-Stack Developer',
-  tagline: ['Full-Stack Developer', 'AI / ML', 'Java'],
+  originalLabel: 'A SUSHMITHA PORTFOLIO',
+  role: 'Computer Science Engineering Student | Backend Developer | AI/ML Enthusiast',
+  careerTarget: 'Java Backend Developer / Software Developer',
+  tagline: ['CSE Student (CGPA 9.0)', 'Backend Developer', 'AI/ML Enthusiast'],
   intro:
-    'A B.Tech Artificial Intelligence & Machine Learning student (CGPA 9.10) and full-stack developer building AI-powered platforms, payment systems and multi-tenant SaaS with Java, Python, React, Node.js and Docker.',
-  location: 'Surampalem, Andhra Pradesh',
-  email: 'sushmitadasari17@gmail.com',
+    "I'm Sushmitha, a Computer Science Engineering student passionate about backend development and building practical software applications. I have hands-on experience developing REST APIs, implementing authentication and authorization, working with databases, and building Java and web-based applications. I also explore AI/ML through practical projects.",
+  location: 'Chennai, Tamil Nadu, India',
+  email: 'p.sushmitha141@gmail.com',
+  phone: '+91 8610306640',
   links: {
-    linkedin: 'https://www.linkedin.com/in/sushmita-dasari-227a40284/',
-    github: 'https://github.com/Sushmitadasari',
+    linkedin: 'https://www.linkedin.com/in/sushmitha-p-683a5a327',
+    github: 'https://github.com/Sushmitha-ACT',
   },
-  resumePdf: '/assets/Sushmita_Dasari_Resume.pdf',
+  resumePdf: '/assets/Sushmitha_P_Resume.pdf',
+  resumeFileName: 'Sushmitha_P_Resume.pdf',
   portrait: {
     src: '/assets/portrait-720.webp',
     srcSet: '/assets/portrait-420.webp 420w, /assets/portrait-720.webp 720w, /assets/portrait-1100.webp 1100w',
-    alt: 'Portrait of Sushmita Dasari',
+    avatar: '/assets/portrait-avatar.webp',
+    alt: 'Portrait of Sushmitha P',
   },
-  interests: ['System Design', 'Cloud Computing (AWS)', 'Machine Learning'],
+  interests: [
+    'Java Backend Development',
+    'REST APIs & Authentication',
+    'Database Engineering',
+    'Applied AI/ML',
+  ],
 };
 
-export const education = [
+export type EducationItem = {
+  school: string;
+  place: string;
+  degree: string;
+  period: string;
+  score: string;
+};
+
+export const education: EducationItem[] = [
   {
-    school: 'Aditya Engineering College',
-    place: 'Surampalem',
-    degree: 'Bachelor of Technology — Artificial Intelligence and Machine Learning',
-    period: 'October 2023 – Present',
-    score: 'CGPA 9.10',
+    school: 'Agni College of Technology',
+    place: 'Chennai, Tamil Nadu',
+    degree: 'B.E. Computer Science and Engineering',
+    period: '2024 – 2028',
+    score: 'CGPA: 9.0 (up to Semester 4)',
   },
   {
-    school: 'Sri Chaitanya Junior College',
-    place: 'Kakinada',
-    degree: 'BIEAP — MPC',
-    period: 'June 2021 – May 2023',
-    score: 'Score 925/1000',
+    school: 'GGHS School, Ashok Pillar',
+    place: 'Chennai, Tamil Nadu',
+    degree: 'Higher Secondary (12th Standard), Computer Science Group',
+    period: '2024',
+    score: '86%',
   },
 ];
 
-export const experience = [
+export type InternshipProject = {
+  title: string;
+  stack: string[];
+  points: string[];
+};
+
+export type ExperienceItem = {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  status: 'Completed' | 'Ongoing';
+  summary: string;
+  projects: InternshipProject[];
+};
+
+export const experience: ExperienceItem[] = [
   {
-    company: 'Technical Hub Pvt Ltd',
-    role: 'Trainee',
-    place: 'Surampalem, AP',
-    period: 'May 2025 – June 2026',
-    points: [
-      'Completed one year of intensive Full-Stack Development (FSD) training covering frontend, backend, database integration, and deployment workflows.',
-      'Developed responsive and functional web applications by implementing user interfaces, server-side logic, and database connectivity.',
-      'Deployed and managed web applications while applying version control, debugging, and end-to-end development practices.',
+    id: 'approtech',
+    company: 'ApproTech R&D Private Limited',
+    role: 'Full Stack Development Intern',
+    period: '4 December 2025 – 4 January 2026',
+    status: 'Completed',
+    summary: 'Built RoomEase, a Hotel Management System, gaining practical Java and frontend application development experience.',
+    projects: [
+      {
+        title: 'RoomEase – Hotel Management System',
+        stack: ['Java', 'Frontend Technologies'],
+        points: [
+          'Developed RoomEase, a Hotel Management System, using Java and frontend technologies.',
+          'Gained hands-on Java development experience through this project.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'proeduvate',
+    company: 'ProEduVate',
+    role: 'Backend Developer Intern',
+    period: '17 February 2026 – 29 September 2026',
+    status: 'Completed',
+    summary: 'Developed production-style backend systems across Node.js/Express.js/MongoDB and Python/FastAPI/SQLite.',
+    projects: [
+      {
+        title: 'Project A: Online Internship Portal',
+        stack: ['Node.js', 'Express.js', 'MongoDB', 'JWT'],
+        points: [
+          'Developed backend APIs for time-bound MCQ challenge functionality.',
+          'Implemented bonus/airdrop functionality and ticket management.',
+          'Developed leaderboard and analytics functionality.',
+          'Managed user and internship program data in MongoDB.',
+        ],
+      },
+      {
+        title: 'Project B: Minutes of Meeting (MoM) – AI Meeting Assistant (Backend)',
+        stack: ['Python', 'FastAPI', 'SQLite', 'JWT'],
+        points: [
+          'Developed REST APIs using FastAPI and implemented CRUD operations.',
+          'Implemented JWT authentication and Role-Based Access Control (RBAC).',
+          'Created meeting session endpoints with email input and session ID generation.',
+          'Implemented audio upload with file validation and integrated SQLite for meeting data storage.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'tamilan-skills',
+    company: 'Tamilan Skills',
+    role: 'Web Development Intern',
+    period: '1 June 2026 – 30 June 2026',
+    status: 'Completed',
+    summary: 'Built a frontend e-commerce web application strengthening core web development fundamentals.',
+    projects: [
+      {
+        title: 'E-Commerce Website',
+        stack: ['HTML', 'CSS', 'JavaScript'],
+        points: [
+          'Developed an e-commerce website using HTML, CSS, and JavaScript.',
+          'Implemented the frontend, gaining practical frontend web development experience.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'codomax',
+    company: 'Codomax',
+    role: 'AI/ML Intern',
+    period: '25 November 2026 – 23 December 2026',
+    status: 'Ongoing',
+    summary: 'Completing applied machine learning and data analysis projects across four distinct deliverables.',
+    projects: [
+      {
+        title: 'Applied AI/ML & Analytics Assignments (4 Projects)',
+        stack: ['Python', 'Data Analysis', 'Machine Learning'],
+        points: [
+          'Student Academic Performance System: analyzed student marks and academic results.',
+          'Sales Data Analysis: analyzed sales data to identify patterns and present insights.',
+          'ReviewPulse-AI: sentiment analysis project involving 5,000 customer reviews.',
+          'House Price Prediction: built a house price prediction project using machine learning concepts.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'interncircle',
+    company: 'InternCircle',
+    role: 'App Development Intern',
+    period: '1 December 2026 – 1 January 2027',
+    status: 'Ongoing',
+    summary: 'Practicing mobile UI structure and user interaction through Flutter and Dart mini-applications in DartPad.',
+    projects: [
+      {
+        title: 'Flutter & Dart Mini-Applications (5 Apps)',
+        stack: ['Flutter', 'Dart', 'DartPad'],
+        points: [
+          'Built five mini-applications: To-Do List App, Profile Card App, Unit Converter, Tip Calculator, and Quiz App.',
+          'Practiced application structure, basic functionality, and user interaction through mini-project development.',
+        ],
+      },
     ],
   },
 ];
 
-export type Metric = { value: string; label: string };
+export type HighlightStat = { value: string; label: string };
 
 export type Project = {
   id: string;
   title: string;
+  category: string;
   year: string;
-  genre: string;
+  status: 'Ongoing' | 'Completed' | 'Hackathon Project';
+  context: string;
   logline: string;
   stack: string[];
   build: string[];
   features: string[];
-  metrics: Metric[];
-  /** Omit when the repository isn't public — the GitHub button is hidden instead of linking to a 404. */
+  planned?: string[];
+  highlights: HighlightStat[];
   github?: string;
+  liveDemo?: string;
   palette: Palette;
-  motif: 'shield' | 'flow' | 'tenants';
+  motif: 'marketplace' | 'hotel' | 'shop' | 'sign' | 'academic' | 'sales' | 'sentiment' | 'housing';
 };
 
 export const projects: Project[] = [
   {
-    id: 'policyguard-ai',
-    title: 'PolicyGuard AI',
+    id: 'craffle',
+    title: 'Craffle',
+    category: 'Full-Stack Marketplace',
     year: '2026',
-    genre: 'AI • NLP • LLM',
-    logline: 'An AI-powered policy analysis platform across web, browser extension, mobile and desktop applications.',
-    stack: ['Python', 'NLP', 'LLM', 'REST API'],
+    status: 'Ongoing',
+    context: 'Team Lead · 4-Member Team',
+    logline: 'A marketplace connecting customers with home-based creators, featuring role-based workflows and Google Maps discovery within 10 km.',
+    stack: ['Node.js', 'Express.js', 'MongoDB Atlas'],
     build: [
-      'Built an AI-powered policy analysis platform across web, browser extension, mobile, and desktop applications, processing 500+ policy documents with 92% accuracy and reducing manual review time by 60% across 8 policy categories.',
-      'Engineered LLM-based Q&A, key-information extraction, and REST API integration for 10+ document types, enabling real-time policy insights and reducing decision turnaround time by 45%.',
+      'Leading a four-member team building a marketplace with Customer, Seller, and Admin roles.',
+      'Implemented backend functionality for role-based workflows and admin approval.',
+      'Developed Google Maps-based creator discovery within a 10 km radius.',
     ],
     features: [
-      'LLM-based Q&A over policy documents',
-      'Key-information extraction',
-      'REST API integration for 10+ document types',
-      'Web, browser extension, mobile & desktop apps',
-      'Real-time policy insights',
+      'Customer, Seller, and Admin roles',
+      'Admin approval workflows',
+      'Backend role-based workflows',
+      'Google Maps-based creator discovery within 10 km',
     ],
-    metrics: [
-      { value: '500+', label: 'policy documents processed' },
-      { value: '92%', label: 'accuracy' },
-      { value: '60%', label: 'less manual review time' },
-      { value: '45%', label: 'faster decision turnaround' },
-      { value: '8', label: 'policy categories' },
+    planned: ['Pickup / delivery workflow', 'Commission splitting'],
+    highlights: [
+      { value: 'Ongoing', label: 'Project status' },
+      { value: '3 Roles', label: 'Customer, Seller, Admin' },
+      { value: '10 km', label: 'Google Maps discovery' },
     ],
-    // The resume links to https://github.com/Sushmitadasari/PolicyGuard-AI, which is not public yet (404).
-    // Add `github: 'https://github.com/Sushmitadasari/PolicyGuard-AI',` back once the repo is public.
-    palette: { from: '#2a0610', via: '#7a0f24', to: '#0b0710', accent: '#ff3d5a' },
-    motif: 'shield',
+    palette: { from: '#260814', via: '#7f1d3a', to: '#07080d', accent: '#fb7185' },
+    motif: 'marketplace',
   },
   {
-    id: 'payment-gateway',
-    title: 'Payment Gateway System',
-    year: '2026',
-    genre: 'Full-Stack • Fintech • Microservices',
-    logline: 'A full-stack UPI & card payment gateway built around a strict payment state machine.',
-    stack: ['Node.js', 'Express', 'PostgreSQL', 'React', 'Docker'],
+    id: 'roomease',
+    title: 'RoomEase',
+    category: 'Java Application',
+    year: '2025',
+    status: 'Completed',
+    context: 'ApproTech R&D Internship',
+    logline: 'A Hotel Management System built using Java and frontend technologies during my Full Stack Development internship.',
+    stack: ['Java', 'Frontend Technologies'],
     build: [
-      'Built full-stack UPI & card payment gateway processing 1,000+ transactions at 99.8% uptime with a strict payment state machine (processing → success/failed).',
-      'Dockerized microservice architecture cut deployment setup by 70%; backend optimizations reduced API response time by 40% and tripled throughput under load.',
+      'Developed RoomEase, a Hotel Management System, using Java and frontend technologies.',
+      'Applied Java fundamentals, OOP, and Collections in a practical project setting.',
     ],
     features: [
-      'UPI & card payments',
-      'Strict payment state machine (processing → success / failed)',
-      'Dockerized microservice architecture',
-      'Backend optimizations for load',
+      'Hotel management workflows',
+      'Java application logic using OOP & Collections',
+      'Frontend UI integration',
     ],
-    metrics: [
-      { value: '1,000+', label: 'transactions processed' },
-      { value: '99.8%', label: 'uptime' },
-      { value: '70%', label: 'less deployment setup' },
-      { value: '40%', label: 'faster API response' },
-      { value: '3×', label: 'throughput under load' },
+    highlights: [
+      { value: 'Java', label: 'Core implementation' },
+      { value: 'Completed', label: 'ApproTech internship' },
+      { value: 'HMS', label: 'Hotel Management System' },
     ],
-    github: 'https://github.com/Sushmitadasari/Payment-gateway-system-Project',
-    palette: { from: '#1a0d02', via: '#8a4a07', to: '#0a0806', accent: '#ffb547' },
-    motif: 'flow',
+    palette: { from: '#1d1004', via: '#854d0e', to: '#07080d', accent: '#fbbf24' },
+    motif: 'hotel',
   },
   {
-    id: 'multi-tenant-saas',
-    title: 'Multi-Tenant SaaS Platform',
+    id: 'shopease',
+    title: 'ShopEase',
+    category: 'E-Commerce Website',
     year: '2026',
-    genre: 'SaaS • Security • DevOps',
-    logline: 'Shared-database multi-tenancy with strict tenant isolation and 4-level JWT/RBAC.',
-    stack: ['Node.js', 'React', 'PostgreSQL', 'Docker Compose'],
+    status: 'Completed',
+    context: 'Frontend Web Project',
+    logline: 'An e-commerce website featuring multi-page product detail navigation via localStorage and JavaScript event delegation.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
     build: [
-      'Architected shared-database multi-tenancy for 50+ concurrent tenants with strict tenant_id isolation and 4-level JWT/RBAC, achieving zero unauthorized-access incidents across 200+ users.',
-      'Implemented Docker Compose one-command deployment, reducing environment setup time from 45 minutes to under 2 minutes.',
+      'Developed an e-commerce website using HTML, CSS, and JavaScript.',
+      'Implemented a product detail flow across HTML pages, passing selected product data with localStorage.',
+      'Applied JavaScript event delegation to handle product interactions.',
     ],
     features: [
-      'Shared-database multi-tenancy',
-      'Strict tenant_id isolation',
-      '4-level JWT / RBAC',
-      'One-command Docker Compose deployment',
+      'E-commerce storefront and layout',
+      'Product detail flow across HTML pages',
+      'Selected product data passed using localStorage',
+      'JavaScript event delegation for product interactions',
     ],
-    metrics: [
-      { value: '50+', label: 'concurrent tenants' },
-      { value: '200+', label: 'users' },
-      { value: '0', label: 'unauthorized-access incidents' },
-      { value: '45m → <2m', label: 'environment setup time' },
+    highlights: [
+      { value: 'Vanilla JS', label: 'Event delegation' },
+      { value: 'localStorage', label: 'Cross-page state' },
+      { value: 'Completed', label: 'Web storefront' },
     ],
-    github: 'https://github.com/Sushmitadasari/Multi-Tenant-SaaS-Platform',
-    palette: { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' },
-    motif: 'tenants',
+    palette: { from: '#041c15', via: '#0f766e', to: '#07080d', accent: '#34d399' },
+    motif: 'shop',
+  },
+  {
+    id: 'handsign',
+    title: 'Handsign',
+    category: 'Hackathon Project',
+    year: '2025',
+    status: 'Hackathon Project',
+    context: '24-Hour Hackathon · KCG College',
+    logline: 'A Sign Language Communication System designed to convert sign language gestures into text and speech.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'AI/ML'],
+    build: [
+      'Built collaboratively during a 24-Hour Hackathon at KCG College.',
+      'Contributed across multiple parts of a system that converts sign language gestures into text and speech.',
+    ],
+    features: [
+      'Sign language gesture to text conversion',
+      'Speech synthesis output',
+      'Built in a 24-hour team hackathon',
+    ],
+    highlights: [
+      { value: '24h', label: 'KCG College Hackathon' },
+      { value: 'Team', label: 'Multi-part contribution' },
+      { value: 'AI/ML', label: 'Gesture → Text & Speech' },
+    ],
+    palette: { from: '#071726', via: '#0f4c75', to: '#07080d', accent: '#38bdf8' },
+    motif: 'sign',
+  },
+  {
+    id: 'reviewpulse-ai',
+    title: 'ReviewPulse-AI',
+    category: 'AI/ML Sentiment Analysis',
+    year: '2026',
+    status: 'Completed',
+    context: 'Codomax AI/ML Internship',
+    logline: 'Machine learning-based sentiment analysis project analyzing 5,000 customer reviews.',
+    stack: ['Python', 'Machine Learning'],
+    build: [
+      'Developed ReviewPulse-AI during the Codomax AI/ML internship.',
+      'Applied machine learning-based sentiment analysis over 5,000 customer reviews.',
+    ],
+    features: [
+      'Customer review sentiment classification',
+      'Machine learning analysis on 5,000 reviews',
+    ],
+    highlights: [
+      { value: '5,000', label: 'Customer reviews' },
+      { value: 'ML', label: 'Sentiment analysis' },
+      { value: 'Codomax', label: 'AI/ML Internship' },
+    ],
+    palette: { from: '#1a0b24', via: '#5b21b6', to: '#07080d', accent: '#a78bfa' },
+    motif: 'sentiment',
+  },
+  {
+    id: 'house-price-prediction',
+    title: 'House Price Prediction',
+    category: 'Machine Learning',
+    year: '2026',
+    status: 'Completed',
+    context: 'Codomax AI/ML Internship',
+    logline: 'Machine learning-based house price prediction project built during the Codomax internship.',
+    stack: ['Python', 'Machine Learning'],
+    build: [
+      'Built a House Price Prediction project using machine learning concepts.',
+    ],
+    features: [
+      'Predictive modeling for residential property prices',
+      'Machine learning feature evaluation',
+    ],
+    highlights: [
+      { value: 'ML', label: 'Price prediction' },
+      { value: 'Python', label: 'Implementation' },
+      { value: 'Codomax', label: 'AI/ML Internship' },
+    ],
+    palette: { from: '#1c1104', via: '#92400e', to: '#07080d', accent: '#f59e0b' },
+    motif: 'housing',
+  },
+  {
+    id: 'student-academic-performance',
+    title: 'Student Academic Performance System',
+    category: 'Data Analysis',
+    year: '2026',
+    status: 'Completed',
+    context: 'Codomax AI/ML Internship',
+    logline: 'Academic data analysis system built to analyze student marks and academic results.',
+    stack: ['Python', 'Data Analysis'],
+    build: [
+      'Developed a Student Academic Performance System to analyze student marks and academic results.',
+    ],
+    features: [
+      'Student marks evaluation',
+      'Academic performance result summaries',
+    ],
+    highlights: [
+      { value: 'Analytics', label: 'Marks & results' },
+      { value: 'Python', label: 'Data processing' },
+      { value: 'Codomax', label: 'AI/ML Internship' },
+    ],
+    palette: { from: '#041c15', via: '#047857', to: '#07080d', accent: '#34d399' },
+    motif: 'academic',
+  },
+  {
+    id: 'sales-data-analysis',
+    title: 'Sales Data Analysis',
+    category: 'Data Analytics',
+    year: '2026',
+    status: 'Completed',
+    context: 'Codomax AI/ML Internship',
+    logline: 'Sales data analysis project uncovering trends, patterns, and actionable business insights.',
+    stack: ['Python', 'Data Analysis'],
+    build: [
+      'Worked on sales data analysis to identify patterns and present insights.',
+    ],
+    features: [
+      'Sales pattern identification',
+      'Visual insight presentation',
+    ],
+    highlights: [
+      { value: 'Patterns', label: 'Trend discovery' },
+      { value: 'Insights', label: 'Data reporting' },
+      { value: 'Codomax', label: 'AI/ML Internship' },
+    ],
+    palette: { from: '#190c0b', via: '#9a3412', to: '#07080d', accent: '#fb923c' },
+    motif: 'sales',
   },
 ];
 
@@ -175,67 +425,57 @@ export type Achievement = {
   org: string;
   detail: string;
   laurel: string;
-  link?: string;
+  tag: string;
+  isAward?: boolean;
 };
 
 export const achievements: Achievement[] = [
   {
-    id: 'algouniversity',
-    title: 'Tech Fellow',
-    org: 'AlgoUniversity',
-    detail: 'Selected through competitive national selection — advanced DSA, algorithm optimization, and competitive coding.',
-    laurel: 'National Selection',
+    id: 'nptel-topper',
+    title: 'NPTEL Topper — 97%',
+    org: 'Java Programming',
+    detail: 'Earned the NPTEL Java Programming Topper Certificate with a 97% score.',
+    laurel: 'Topper · 97%',
+    tag: 'Verified on Resume',
+    isAward: true,
   },
   {
-    id: 'flipkart-grid',
-    title: 'Semi-Finalist',
-    org: 'Flipkart GRiD 7.0',
-    detail: 'Competed among top national engineering talent.',
-    laurel: 'Semi-Finalist',
-    link: 'https://drive.google.com/file/d/16pXA2hssyJqlYMr27wfi6U4bjKDLvh9f/view?usp=drive_link',
+    id: 'sih-2025',
+    title: 'Smart India Hackathon 2025',
+    org: 'Problem Statement SIH25094',
+    detail: 'Participated with an idea pitch on risk-area prediction and identifying nearby rescue locations.',
+    laurel: 'Participated · SIH25094',
+    tag: 'Participated · Idea Pitch',
   },
   {
-    id: 'branch-topper',
-    title: 'AIML Branch Topper',
-    org: 'B.Tech AI & ML',
-    detail: '9.24 SGPA for the semester.',
-    laurel: 'Branch Topper',
-  },
-  {
-    id: 'competitive-coding',
-    title: '850+ Problems Solved',
-    org: 'LeetCode • GFG • CodeChef',
-    detail: 'LeetCode: 350+ DSA problems (peak rating 1442). GFG: 300+ problems (rating 1436). CodeChef: 200+ problems.',
-    laurel: 'Competitive Coding',
-  },
-  {
-    id: 'hackerrank',
-    title: '5-Star Badges',
-    org: 'HackerRank',
-    detail: '5-star badges in C, Python, Java, and SQL.',
-    laurel: 'Four Languages',
+    id: 'kcg-handsign',
+    title: '24-Hour Hackathon',
+    org: 'KCG College · Handsign',
+    detail: 'Participated in a 24-hour team hackathon, contributing across multiple parts of a sign language gesture-to-text-and-speech system.',
+    laurel: 'Participated · 24-Hour Build',
+    tag: 'Participated · Team Hackathon',
   },
 ];
 
-export type Certification = { issuer: string; name: string; link: string };
+export type Certification = {
+  issuer: string;
+  name: string;
+  badge?: string;
+  link?: string;
+};
 
 export const certifications: Certification[] = [
-  { issuer: 'NPTEL', name: 'Database Management System', link: 'https://drive.google.com/file/d/1MqkJHchXeaGD4S8mzPmEGxEYddAsxAjN/view?usp=drive_link' },
-  { issuer: 'NPTEL', name: 'Fundamentals of Artificial Intelligence', link: 'https://drive.google.com/file/d/1GqyUQ-lrE-bHaN457t6fIdssgGG4HMXf/view?usp=drive_link' },
-  { issuer: 'NPTEL', name: 'Deep Learning', link: 'https://drive.google.com/file/d/1PWSRP5SQDPzkoTCF3A24eIJoSpTwgsff/view?usp=sharing' },
-  { issuer: 'AWS', name: 'AWS Certified AI Practitioner', link: 'https://drive.google.com/file/d/1h8e5p0a9T6f5gBaOP2ROfwWHZfkkspGn/view?usp=drive_link' },
-  { issuer: 'AWS', name: 'AWS Academy Graduate – Cloud Foundations', link: 'https://www.credly.com/badges/2d4810f9-3dbe-444d-99b9-61312ea5e7df/public_url' },
-  { issuer: 'MongoDB', name: 'MongoDB Certified Associate Developer', link: 'https://www.credly.com/badges/fd3362bd-743a-4c4d-a68e-b1fdc5d46811/public_url' },
-  { issuer: 'GitHub', name: 'GitHub Foundations', link: 'https://drive.google.com/file/d/1o0fkCAMRWTg1oMwxlqu6t6wnOpBv66Vq/view?usp=sharing' },
-  { issuer: 'Pearson', name: 'IT Specialist – HTML and CSS', link: 'https://www.credly.com/badges/e4a55298-e396-41d8-a032-283aafe9fab7/public_url' },
-  { issuer: 'Oracle', name: 'Java Certified Foundations Associate', link: 'https://drive.google.com/file/d/1g-yyceHtLg_k2RWiOIJqH0MMcGlaH90P/view?usp=sharing' },
-  { issuer: 'Oracle', name: 'Oracle Certified Foundations Associate – Database', link: 'https://drive.google.com/file/d/10-DzabbcH2vHrI6bAohoT8czKRZMa2kV/view?usp=drive_link' },
-  { issuer: 'Cisco', name: 'HTML Essentials', link: 'https://www.credly.com/badges/eb27ca95-3b2a-4948-bef9-0385d1d49055/public_url' },
-  { issuer: 'Cisco', name: 'CSS Essentials', link: 'https://www.credly.com/badges/3b37497f-6a61-4889-af3c-ed337a460a0b/public_url' },
-  { issuer: 'Cisco', name: 'JavaScript Essentials 1', link: 'https://www.credly.com/badges/9cdd4d55-6ecc-463f-b254-811ccdd0539c/public_url' },
-  { issuer: 'Cisco', name: 'JavaScript Essentials 2', link: 'https://www.credly.com/badges/0e1b036e-4318-4c8e-b750-2aca77314442/public_url' },
-  { issuer: 'Cisco', name: 'Python Essentials 1', link: 'https://www.credly.com/badges/0e21e3eb-d8ef-4770-95d7-dcbd6f8696b1/public_url' },
-  { issuer: 'Udemy', name: 'Microsoft Azure Hands-On Training (AZ-900, AZ-104, AZ-305)', link: 'https://drive.google.com/file/d/1KrXClhY0nJ3Acxs7DioNf4Q1rpaMvgPT/view?usp=sharing' },
+  { issuer: 'NPTEL', name: 'Java Programming (97% – Topper Certificate)', badge: '97% Topper' },
+  { issuer: 'Infosys', name: 'Spring Boot' },
+  { issuer: 'ApproTech R&D Private Limited', name: 'Internship Completion Certificate' },
+  { issuer: 'Tamilan Skills', name: 'Web Development Certificate' },
+  { issuer: 'Codomax', name: 'Internship Completion Certificate' },
+  { issuer: 'InternCircle', name: 'Internship Completion Certificate' },
+  { issuer: 'Forage', name: 'Cybersecurity Job Simulation' },
+  { issuer: 'HP LIFE', name: 'AI for Business Professionals' },
+  { issuer: 'Microsoft', name: 'Unlocking AI for Everyone (Beginner)' },
+  { issuer: 'CII', name: 'Foundational Course on Applied ML and AI' },
+  { issuer: 'UmagineTN', name: 'Certificate of Participation' },
 ];
 
 export type Skill = { name: string; mono: string; note?: string };
@@ -243,112 +483,89 @@ export type SkillCategory = { id: string; title: string; subtitle: string; skill
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: 'languages',
-    title: 'Languages',
-    subtitle: 'Java is the primary language',
+    id: 'programming',
+    title: 'Programming',
+    subtitle: 'Core languages used across coursework and internships',
     skills: [
-      { name: 'Java', mono: 'Jv', note: 'Primary' },
+      { name: 'Java', mono: 'Jv', note: 'Fundamentals, OOP, Collections' },
       { name: 'Python', mono: 'Py' },
+      { name: 'JavaScript', mono: 'Js' },
       { name: 'C', mono: 'C' },
-      { name: 'C++', mono: 'C+' },
+    ],
+  },
+  {
+    id: 'backend',
+    title: 'Backend',
+    subtitle: 'APIs, CRUD workflows, auth, and access control',
+    skills: [
+      { name: 'Node.js', mono: 'No' },
+      { name: 'Express.js', mono: 'Ex' },
+      { name: 'FastAPI', mono: 'Fa' },
+      { name: 'REST API Development', mono: 'Ap' },
+      { name: 'CRUD Operations', mono: 'Cr' },
+      { name: 'JWT Authentication', mono: 'Jw' },
+      { name: 'Role-Based Access Control', mono: 'Rb' },
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    subtitle: 'Document and relational persistence',
+    skills: [
+      { name: 'MongoDB', mono: 'Mg' },
+      { name: 'MySQL', mono: 'My', note: 'Basic SQL' },
+      { name: 'SQLite', mono: 'Sq' },
     ],
   },
   {
     id: 'frontend',
     title: 'Frontend',
-    subtitle: 'Interfaces & the web platform',
+    subtitle: 'Web interfaces, DOM delegation, and multi-page flows',
     skills: [
-      { name: 'React', mono: 'Re' },
       { name: 'HTML', mono: 'Ht' },
       { name: 'CSS', mono: 'Cs' },
       { name: 'JavaScript', mono: 'Js' },
     ],
   },
   {
-    id: 'backend',
-    title: 'Backend',
-    subtitle: 'Server-side logic',
+    id: 'tools',
+    title: 'Tools',
+    subtitle: 'Version control and cross-platform learning tools',
     skills: [
-      { name: 'Node.js', mono: 'No' },
-      { name: 'Express.js', mono: 'Ex' },
-    ],
-  },
-  {
-    id: 'infra',
-    title: 'Infra & Tools',
-    subtitle: 'Shipping & architecture',
-    skills: [
-      { name: 'Docker', mono: 'Dk' },
-      { name: 'Docker Compose', mono: 'Dc' },
-      { name: 'REST APIs', mono: 'Ap' },
-      { name: 'Microservices', mono: 'Ms' },
-      { name: 'JWT Auth', mono: 'Jw' },
-      { name: 'Git / GitHub', mono: 'Gt' },
-      { name: 'Postman', mono: 'Pm' },
-    ],
-  },
-  {
-    id: 'databases',
-    title: 'Databases',
-    subtitle: 'Indexing • Normalization',
-    skills: [
-      { name: 'PostgreSQL', mono: 'Pg' },
-      { name: 'MongoDB', mono: 'Mg' },
-      { name: 'MySQL', mono: 'My' },
-    ],
-  },
-  {
-    id: 'fundamentals',
-    title: 'CS Fundamentals',
-    subtitle: 'The foundations',
-    skills: [
-      { name: 'DSA', mono: 'Ds' },
-      { name: 'OS', mono: 'Os' },
-      { name: 'CN', mono: 'Cn' },
-      { name: 'DBMS', mono: 'Db' },
-      { name: 'OOPs', mono: 'Oo' },
-      { name: 'Collections', mono: 'Co' },
-      { name: 'Multithreading', mono: 'Mt' },
-    ],
-  },
-  {
-    id: 'interests',
-    title: 'Interests',
-    subtitle: 'Coming soon to the series',
-    skills: [
-      { name: 'System Design', mono: 'Sd' },
-      { name: 'Cloud Computing (AWS)', mono: 'Aw' },
-      { name: 'Machine Learning', mono: 'Ml' },
+      { name: 'Git', mono: 'Gt' },
+      { name: 'GitHub', mono: 'Gh' },
+      { name: 'Flutter', mono: 'Fl', note: 'DartPad Mini-Apps' },
+      { name: 'Dart', mono: 'Dt' },
+      { name: 'DartPad', mono: 'Dp' },
     ],
   },
 ];
 
 /**
- * Factual cross-references shown when a skill card is hovered/tapped:
- * where the skill appears in the projects, certifications or achievements on the resume.
+ * Connects skills strictly to actual projects, internships, and certifications.
  */
 export const skillEvidence: Record<string, string[]> = {
-  Java: ['Oracle Java Certified Foundations Associate', 'HackerRank 5-star'],
-  Python: ['PolicyGuard AI', 'Cisco Python Essentials 1', 'HackerRank 5-star'],
-  C: ['HackerRank 5-star'],
-  React: ['Payment Gateway System', 'Multi-Tenant SaaS Platform'],
-  HTML: ['Pearson IT Specialist – HTML and CSS', 'Cisco HTML Essentials'],
-  CSS: ['Pearson IT Specialist – HTML and CSS', 'Cisco CSS Essentials'],
-  JavaScript: ['Cisco JavaScript Essentials 1 & 2'],
-  'Node.js': ['Payment Gateway System', 'Multi-Tenant SaaS Platform'],
-  'Express.js': ['Payment Gateway System'],
-  Docker: ['Payment Gateway System'],
-  'Docker Compose': ['Multi-Tenant SaaS Platform'],
-  'REST APIs': ['PolicyGuard AI'],
-  Microservices: ['Payment Gateway System'],
-  'JWT Auth': ['Multi-Tenant SaaS Platform'],
-  'Git / GitHub': ['GitHub Foundations'],
-  PostgreSQL: ['Payment Gateway System', 'Multi-Tenant SaaS Platform'],
-  MongoDB: ['MongoDB Certified Associate Developer'],
-  DBMS: ['NPTEL Database Management System', 'Oracle Database Foundations'],
-  DSA: ['AlgoUniversity Tech Fellow', '850+ problems solved'],
-  'Cloud Computing (AWS)': ['AWS Certified AI Practitioner', 'AWS Academy Cloud Foundations'],
-  'Machine Learning': ['B.Tech AI & ML', 'NPTEL Deep Learning'],
+  Java: ['RoomEase – Hotel Management System (ApproTech)', 'NPTEL Java Programming (97% Topper)'],
+  Python: ['ProEduVate – MoM FastAPI Backend', 'Codomax AI/ML Internship Projects'],
+  JavaScript: ['ShopEase (localStorage & Event Delegation)', 'Tamilan Skills E-Commerce', 'Handsign (KCG Hackathon)'],
+  C: ['Academic programming fundamentals'],
+  'Node.js': ['ProEduVate – Online Internship Portal', 'Craffle Marketplace'],
+  'Express.js': ['ProEduVate – Online Internship Portal', 'Craffle Marketplace'],
+  FastAPI: ['ProEduVate – Minutes of Meeting (MoM)'],
+  'REST API Development': ['ProEduVate – Internship Portal & MoM', 'Craffle'],
+  'CRUD Operations': ['ProEduVate – MoM & Online Internship Portal'],
+  'JWT Authentication': ['ProEduVate – Internship Portal & MoM'],
+  'Role-Based Access Control': ['ProEduVate – MoM', 'Craffle (Customer, Seller, Admin)'],
+  MongoDB: ['ProEduVate – Online Internship Portal', 'Craffle (MongoDB Atlas)'],
+  MySQL: ['Basic SQL & relational querying'],
+  SQLite: ['ProEduVate – Minutes of Meeting (MoM)'],
+  HTML: ['ShopEase', 'Tamilan Skills E-Commerce', 'Handsign (KCG Hackathon)'],
+  CSS: ['ShopEase', 'Tamilan Skills E-Commerce', 'Handsign (KCG Hackathon)'],
+  Git: ['Version control across internships and team builds'],
+  GitHub: ['github.com/Sushmitha-ACT'],
+  Flutter: ['InternCircle – 5 DartPad Mini-Apps'],
+  Dart: ['InternCircle – To-Do, Profile Card, Unit Converter, Tip Calculator, Quiz'],
+  DartPad: ['InternCircle App Development Internship'],
 };
 
 export type Episode = {
@@ -357,6 +574,7 @@ export type Episode = {
   description: string;
   tags: string[];
   runtime: string;
+  statusBadge: string;
   palette: Palette;
 };
 
@@ -368,138 +586,140 @@ export type Season = {
   episodes: Episode[];
 };
 
-const crimson: Palette = { from: '#24060b', via: '#6e0d1d', to: '#09070a', accent: '#ff3d5a' };
-const amber: Palette = { from: '#1c1003', via: '#6b3c06', to: '#0a0806', accent: '#ffb547' };
-const ocean: Palette = { from: '#04121f', via: '#0f4c6e', to: '#05080d', accent: '#4cc9ff' };
-const violet: Palette = { from: '#120822', via: '#3d1a6e', to: '#07060c', accent: '#b98bff' };
-const jade: Palette = { from: '#03150f', via: '#0d5a40', to: '#050a08', accent: '#46e3a8' };
+const crimson: Palette = { from: '#260814', via: '#7f1d3a', to: '#07080d', accent: '#fb7185' };
+const amber: Palette = { from: '#1d1004', via: '#854d0e', to: '#07080d', accent: '#fbbf24' };
+const ocean: Palette = { from: '#071726', via: '#0f4c75', to: '#07080d', accent: '#38bdf8' };
+const violet: Palette = { from: '#1a0b24', via: '#5b21b6', to: '#07080d', accent: '#a78bfa' };
+const jade: Palette = { from: '#041c15', via: '#0f766e', to: '#07080d', accent: '#34d399' };
 
 export const seasons: Season[] = [
   {
     number: 1,
-    title: 'The Beginning',
-    period: '2021 – 2023',
-    synopsis: 'Intermediate years at Sri Chaitanya Junior College, Kakinada — Mathematics, Physics and Chemistry.',
+    title: 'Academic Foundation',
+    period: '2024 – 2028',
+    synopsis: 'Higher Secondary (86%) at GGHS School, Ashok Pillar to B.E. Computer Science and Engineering at Agni College of Technology.',
     episodes: [
       {
         code: 'S01 E01',
-        title: 'The Foundation',
-        description: 'BIEAP, MPC at Sri Chaitanya Junior College, Kakinada — finishing with a score of 925/1000.',
-        tags: ['MPC', 'BIEAP'],
-        runtime: 'Jun 2021 – May 2023',
+        title: 'Higher Secondary (12th)',
+        description: 'Completed Computer Science Group at GGHS School, Ashok Pillar, Chennai with 86%.',
+        tags: ['Computer Science Group', '86%'],
+        runtime: '2024',
+        statusBadge: 'Completed',
         palette: amber,
+      },
+      {
+        code: 'S01 E02',
+        title: 'B.E. Computer Science & Engineering',
+        description: 'Third-year CSE student at Agni College of Technology maintaining a 9.0 CGPA (up to Semester 4).',
+        tags: ['Agni College of Technology', 'CGPA 9.0', 'NPTEL Java 97%'],
+        runtime: '2024 – 2028',
+        statusBadge: 'Year 3',
+        palette: violet,
       },
     ],
   },
   {
     number: 2,
-    title: 'Enter: AI & ML',
-    period: '2023 – Present',
-    synopsis: 'B.Tech in Artificial Intelligence and Machine Learning at Aditya Engineering College, Surampalem.',
+    title: 'Java & Full Stack Origins',
+    period: 'Dec 2025 – Jan 2026',
+    synopsis: 'ApproTech R&D Private Limited — Full Stack Development Intern building RoomEase.',
     episodes: [
       {
         code: 'S02 E01',
-        title: 'The Engineer',
-        description: 'Bachelor of Technology in Artificial Intelligence and Machine Learning — CGPA 9.10.',
-        tags: ['B.Tech', 'AI & ML', 'CGPA 9.10'],
-        runtime: 'Oct 2023 – Present',
-        palette: violet,
-      },
-      {
-        code: 'S02 E02',
-        title: 'The Topper',
-        description: 'AIML Branch Topper with a 9.24 SGPA for the semester.',
-        tags: ['9.24 SGPA', 'Branch Topper'],
-        runtime: 'One semester',
-        palette: crimson,
-      },
-      {
-        code: 'S02 E03',
-        title: 'The Problem Solver',
-        description: 'LeetCode 350+ (peak 1442), GFG 300+ (1436), CodeChef 200+ and HackerRank 5-star badges in C, Python, Java and SQL.',
-        tags: ['DSA', 'LeetCode', 'GFG', 'CodeChef', 'HackerRank'],
-        runtime: '850+ problems',
-        palette: jade,
+        title: 'ApproTech R&D — RoomEase',
+        description: 'Developed RoomEase, a Hotel Management System, using Java and frontend technologies, gaining hands-on Java experience.',
+        tags: ['Java', 'Frontend Technologies', 'RoomEase'],
+        runtime: '4 Dec 2025 – 4 Jan 2026',
+        statusBadge: 'Completed',
+        palette: amber,
       },
     ],
   },
   {
     number: 3,
-    title: 'Learning to Build',
-    period: '2025 – 2026',
-    synopsis: 'One year of intensive Full-Stack Development training as a Trainee at Technical Hub Pvt Ltd.',
+    title: 'ProEduVate — Backend Engineering',
+    period: '17 Feb – 29 Sep 2026',
+    synopsis: 'Backend Developer Intern at ProEduVate building two distinct backend platforms.',
     episodes: [
       {
         code: 'S03 E01',
-        title: 'The Trainee',
-        description: 'Intensive Full-Stack Development training covering frontend, backend, database integration and deployment workflows.',
-        tags: ['FSD', 'Frontend', 'Backend', 'Databases'],
-        runtime: 'May 2025 – Jun 2026',
+        title: 'Online Internship Portal',
+        description: 'Project A: Node.js/Express.js APIs for time-bound MCQ challenges, bonus/airdrop, ticket management, leaderboards, analytics, and MongoDB storage.',
+        tags: ['Node.js', 'Express.js', 'MongoDB', 'JWT'],
+        runtime: 'ProEduVate · Project A',
+        statusBadge: 'Completed',
         palette: ocean,
       },
       {
         code: 'S03 E02',
-        title: 'The Developer',
-        description: 'Developed responsive web applications — user interfaces, server-side logic and database connectivity.',
-        tags: ['React', 'Node.js', 'Express.js'],
-        runtime: 'Technical Hub',
-        palette: violet,
-      },
-      {
-        code: 'S03 E03',
-        title: 'The Deployer',
-        description: 'Deployed and managed web applications with version control, debugging and end-to-end development practices.',
-        tags: ['Git / GitHub', 'Deployment'],
-        runtime: 'Technical Hub',
-        palette: jade,
+        title: 'Minutes of Meeting (MoM)',
+        description: 'Project B: Python/FastAPI REST APIs, CRUD, JWT auth, RBAC, email-based session creation & ID generation, audio upload validation, and SQLite.',
+        tags: ['Python', 'FastAPI', 'SQLite', 'JWT', 'RBAC'],
+        runtime: 'ProEduVate · Project B',
+        statusBadge: 'Completed',
+        palette: crimson,
       },
     ],
   },
   {
     number: 4,
-    title: 'Building Real Products',
-    period: '2026',
-    synopsis: 'Three Originals — an AI platform, a payment gateway and a multi-tenant SaaS — plus national-level recognition.',
+    title: 'Web, AI/ML & App Internships',
+    period: 'Jun 2026 – Jan 2027',
+    synopsis: 'Tamilan Skills (Web Dev), Codomax (AI/ML), and InternCircle (Flutter/Dart mini-apps).',
     episodes: [
       {
         code: 'S04 E01',
-        title: 'The AI Builder',
-        description: 'PolicyGuard AI — LLM-based Q&A and key-information extraction across 500+ policy documents at 92% accuracy.',
-        tags: ['Python', 'NLP', 'LLM'],
-        runtime: '2026',
-        palette: crimson,
+        title: 'Tamilan Skills — Web Dev',
+        description: 'Developed an e-commerce website using HTML, CSS, and JavaScript, strengthening core frontend engineering.',
+        tags: ['HTML', 'CSS', 'JavaScript'],
+        runtime: '1 Jun – 30 Jun 2026',
+        statusBadge: 'Completed',
+        palette: jade,
       },
       {
         code: 'S04 E02',
-        title: 'The Architect',
-        description: 'Payment Gateway System and Multi-Tenant SaaS Platform — state machines, microservices, tenant isolation and RBAC.',
-        tags: ['Node.js', 'PostgreSQL', 'Docker'],
-        runtime: '2026',
-        palette: amber,
+        title: 'Codomax — AI/ML Intern',
+        description: 'Built Student Academic Performance System, Sales Data Analysis, ReviewPulse-AI (5,000 reviews), and House Price Prediction.',
+        tags: ['ReviewPulse-AI', 'House Price', 'Analytics'],
+        runtime: '25 Nov – 23 Dec 2026',
+        statusBadge: 'Ongoing',
+        palette: violet,
       },
       {
         code: 'S04 E03',
-        title: 'The Fellow',
-        description: 'Selected as a Tech Fellow at AlgoUniversity and reached the Semi-Finals of Flipkart GRiD 7.0.',
-        tags: ['AlgoUniversity', 'Flipkart GRiD 7.0'],
-        runtime: 'National stage',
+        title: 'InternCircle — App Dev Intern',
+        description: 'Built five Flutter/Dart mini-apps in DartPad: To-Do List, Profile Card, Unit Converter, Tip Calculator, and Quiz App.',
+        tags: ['Flutter', 'Dart', 'DartPad'],
+        runtime: '1 Dec 2026 – 1 Jan 2027',
+        statusBadge: 'Ongoing',
         palette: ocean,
       },
     ],
   },
   {
     number: 5,
-    title: "What's Next",
-    period: 'Now streaming',
-    synopsis: 'The interests on the resume point to the next arc of the story.',
+    title: 'Team Builds & Hackathons',
+    period: '2025 – 2026',
+    synopsis: 'Leading Craffle while contributing to ShopEase, Handsign (KCG 24-Hr Hackathon), and SIH 2025.',
     episodes: [
       {
         code: 'S05 E01',
-        title: 'The Next Chapter',
-        description: 'Exploring System Design, Cloud Computing (AWS) and Machine Learning.',
-        tags: ['System Design', 'AWS', 'Machine Learning'],
-        runtime: 'In production',
-        palette: violet,
+        title: 'Craffle & ShopEase',
+        description: 'Leading a 4-member team on Craffle (Customer/Seller/Admin, 10 km Maps discovery) alongside ShopEase (localStorage & event delegation).',
+        tags: ['Node.js', 'Express.js', 'MongoDB Atlas', 'JS'],
+        runtime: 'Ongoing + Completed',
+        statusBadge: 'Featured',
+        palette: crimson,
+      },
+      {
+        code: 'S05 E02',
+        title: 'Handsign & SIH 2025',
+        description: 'Handsign gesture-to-text-and-speech system (24-Hr Hackathon, KCG College) and Smart India Hackathon 2025 pitch (SIH25094).',
+        tags: ['Handsign', 'SIH25094', 'Hackathons'],
+        runtime: 'Hackathons',
+        statusBadge: 'Hackathon',
+        palette: jade,
       },
     ],
   },
@@ -508,62 +728,56 @@ export const seasons: Season[] = [
 export type TopPick = { label: string; title: string; detail: string; palette: Palette };
 
 export const topPicks: TopPick[] = [
-  { label: 'Primary language', title: 'Java', detail: 'Listed as primary on the resume • Oracle certified', palette: amber },
-  { label: 'The AI Original', title: 'PolicyGuard AI', detail: '500+ documents • 92% accuracy', palette: crimson },
-  { label: 'Biggest stage', title: 'Flipkart GRiD 7.0', detail: 'Semi-Finalist', palette: ocean },
-  { label: 'National selection', title: 'AlgoUniversity', detail: 'Tech Fellow', palette: violet },
-  { label: 'Academic high', title: 'Branch Topper', detail: '9.24 SGPA in AI & ML', palette: jade },
-  { label: 'Cloud credential', title: 'AWS AI Practitioner', detail: 'AWS Certified', palette: amber },
-  { label: 'Problems solved', title: '850+', detail: 'LeetCode 350+ • GFG 300+ • CodeChef 200+', palette: crimson },
-  { label: 'The training arc', title: '1 Year of FSD', detail: 'Technical Hub Pvt Ltd', palette: ocean },
-  { label: 'Database credential', title: 'MongoDB', detail: 'Certified Associate Developer', palette: jade },
-  { label: 'Current focus', title: 'System Design', detail: 'with Cloud (AWS) & Machine Learning', palette: violet },
+  { label: 'NPTEL Topper', title: '97% Java', detail: 'NPTEL Java Programming Topper Certificate', palette: amber },
+  { label: 'Backend Internship', title: 'ProEduVate', detail: 'Feb – Sep 2026 · 2 full backend systems', palette: crimson },
+  { label: 'FastAPI + RBAC', title: 'MoM Backend', detail: 'REST APIs, CRUD, JWT, RBAC & SQLite', palette: ocean },
+  { label: 'Java Internship', title: 'RoomEase', detail: 'Hotel Management System @ ApproTech R&D', palette: jade },
+  { label: 'Ongoing Team Lead', title: 'Craffle', detail: 'Home-creator marketplace · 10 km discovery', palette: crimson },
+  { label: 'Academic Standing', title: '9.0 CGPA', detail: 'B.E. CSE · Agni College (up to Sem 4)', palette: violet },
+  { label: 'AI/ML Internship', title: 'ReviewPulse-AI', detail: 'Sentiment analysis on 5,000 reviews', palette: violet },
+  { label: 'Frontend Storefront', title: 'ShopEase', detail: 'localStorage product flow & event delegation', palette: jade },
+  { label: '24-Hour Hackathon', title: 'Handsign', detail: 'Gesture to text & speech @ KCG College', palette: ocean },
+  { label: 'National Pitch', title: 'SIH25094', detail: 'Risk-area prediction & rescue locations', palette: amber },
 ];
 
-/** Slides for the "▶ Play Intro" cinematic sequence. */
 export type IntroSlide = { kicker: string; title: string; lines: string[]; chips?: string[] };
 
 export const introSlides: IntroSlide[] = [
   {
-    kicker: 'Education',
-    title: 'B.Tech · AI & ML',
-    lines: ['Aditya Engineering College, Surampalem', 'October 2023 – Present'],
-    chips: ['CGPA 9.10'],
+    kicker: 'Meet Sushmitha',
+    title: 'Sushmitha P',
+    lines: ['Third-Year B.E. Computer Science & Engineering Student', 'Agni College of Technology, Chennai · 2024–2028'],
+    chips: ['CGPA 9.0 (Sem 4)', 'Chennai, India'],
   },
   {
-    kicker: 'Skills',
-    title: 'Java first.',
-    lines: ['Python, C, C++ · React, Node.js, Express.js', 'PostgreSQL, MongoDB, MySQL · Docker, REST, JWT'],
-    chips: ['Java', 'Python', 'React', 'Node.js', 'Docker', 'PostgreSQL'],
+    kicker: 'Career Target',
+    title: 'Backend Developer',
+    lines: ['Targeting Java Backend Developer & Software Developer roles', 'NPTEL Java Topper (97%) · Infosys Spring Boot Certified'],
+    chips: ['Java', 'FastAPI', 'Node.js', 'Express.js', 'REST APIs'],
   },
   {
-    kicker: 'Training',
-    title: 'The Training Arc',
-    lines: ['One year of intensive Full‑Stack Development training', 'Trainee · Technical Hub Pvt Ltd · May 2025 – June 2026', 'Frontend · Backend · Databases · Deployment'],
+    kicker: 'ProEduVate & ApproTech',
+    title: 'Backend & Java',
+    lines: ['ProEduVate: Online Internship Portal (Node.js/MongoDB) & MoM (FastAPI/SQLite/RBAC)', 'ApproTech R&D: RoomEase Hotel Management System (Java)'],
   },
   {
-    kicker: 'Projects',
-    title: 'Three Originals',
-    lines: ['PolicyGuard AI — 500+ documents, 92% accuracy', 'Payment Gateway — 1,000+ transactions, 99.8% uptime', 'Multi-Tenant SaaS — 50+ tenants, zero unauthorized access'],
+    kicker: 'Codomax & InternCircle',
+    title: 'AI/ML & Mobile',
+    lines: ['Codomax: ReviewPulse-AI (5,000 reviews), House Price, Academic & Sales Analytics', 'InternCircle: 5 Flutter/Dart mini-apps in DartPad'],
   },
   {
-    kicker: 'Achievements',
-    title: 'Top Moments',
-    lines: ['Tech Fellow — AlgoUniversity', 'Semi-Finalist — Flipkart GRiD 7.0', 'AIML Branch Topper — 9.24 SGPA'],
+    kicker: 'Projects & Hackathons',
+    title: '8 Projects',
+    lines: ['Craffle (Ongoing) · RoomEase · ShopEase · Handsign (KCG 24-Hr Hackathon)', 'Smart India Hackathon 2025 (SIH25094)'],
   },
   {
-    kicker: 'Certified',
-    title: '16 Certifications',
-    lines: ['AWS · MongoDB · Oracle · GitHub · Pearson', 'NPTEL · Cisco · Udemy'],
-  },
-  {
-    kicker: 'Current mission',
-    title: 'Now exploring',
-    lines: ['System Design · Cloud Computing (AWS) · Machine Learning'],
+    kicker: 'Verified Credentials',
+    title: '11 Certifications',
+    lines: ['NPTEL (97% Topper) · Infosys · ApproTech · Tamilan Skills · Codomax', 'InternCircle · Forage · HP LIFE · Microsoft · CII · UmagineTN'],
   },
 ];
 
-export type ProfileId = 'sushmita' | 'recruiter' | 'developer' | 'creative';
+export type ProfileId = 'sushmitha' | 'recruiter' | 'developer' | 'explorer';
 export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
 
 export const viewerProfiles: {
@@ -574,41 +788,41 @@ export const viewerProfiles: {
   order: SectionId[];
 }[] = [
   {
-    id: 'sushmita',
-    name: 'Sushmita',
-    blurb: 'The full series, in order',
-    color: '#e5132b',
+    id: 'sushmitha',
+    name: 'Sushmitha',
+    blurb: 'The complete series, in story order',
+    color: '#e11d48',
     order: ['about', 'journey', 'originals', 'picks', 'skills', 'moments', 'story'],
   },
   {
     id: 'recruiter',
     name: 'Recruiter',
-    blurb: 'Resume, achievements & skills first',
-    color: '#4cc9ff',
-    order: ['story', 'moments', 'skills', 'originals', 'about', 'journey', 'picks'],
+    blurb: 'Summary, skills, internships & resume first',
+    color: '#38bdf8',
+    order: ['about', 'skills', 'journey', 'originals', 'moments', 'story', 'picks'],
   },
   {
     id: 'developer',
     name: 'Developer',
-    blurb: 'Projects, stack & GitHub first',
-    color: '#46e3a8',
-    order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'story'],
+    blurb: 'Projects, architecture & tech stack first',
+    color: '#34d399',
+    order: ['originals', 'skills', 'journey', 'about', 'moments', 'picks', 'story'],
   },
   {
-    id: 'creative',
-    name: 'Creative',
-    blurb: 'The story arc & highlights first',
-    color: '#ffb547',
+    id: 'explorer',
+    name: 'Explorer',
+    blurb: 'Journey timeline & highlights first',
+    color: '#fbbf24',
     order: ['journey', 'picks', 'originals', 'moments', 'about', 'skills', 'story'],
   },
 ];
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
-  about: { nav: 'About', card: 'About Me', meta: 'The Pilot • Education & training', palette: violet },
-  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
-  originals: { nav: 'Originals', card: 'My Projects', meta: `${projects.length} Originals • 2026`, palette: crimson },
-  picks: { nav: 'Top Picks', card: 'Top Picks', meta: 'Top 10 from the resume', palette: jade },
-  skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
-  moments: { nav: 'Moments', card: 'My Achievements', meta: `${achievements.length} Moments • ${certifications.length} Certifications`, palette: crimson },
-  story: { nav: 'Resume', card: 'The Full Story', meta: 'Resume • View & download', palette: violet },
+  about: { nav: 'About', card: 'The Pilot', meta: 'About Sushmitha · Education & Objective', palette: violet },
+  journey: { nav: 'Experience', card: 'My Journey', meta: `${experience.length} Internships · Education`, palette: amber },
+  originals: { nav: 'Projects', card: 'Project Gallery', meta: `${projects.length} Projects · Full-Stack, Java & AI/ML`, palette: crimson },
+  picks: { nav: 'Highlights', card: 'Top Highlights', meta: 'Top 10 milestones from the resume', palette: jade },
+  skills: { nav: 'Skills', card: 'Technical Skills', meta: `${skillCategories.length} Categories · Project-linked`, palette: ocean },
+  moments: { nav: 'Certifications', card: 'Certifications & Hackathons', meta: `${certifications.length} Certs · NPTEL 97% Topper`, palette: crimson },
+  story: { nav: 'Resume', card: 'Resume', meta: 'View PDF & download', palette: violet },
 };

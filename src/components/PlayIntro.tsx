@@ -8,8 +8,7 @@ import { EASE } from './fx';
 const SLIDE_MS = 3600;
 
 /**
- * "▶ Play Intro": darken → zoom into the portrait → a full-screen highlight reel
- * built only from resume facts → fade back to the portfolio.
+ * "▶ Play Intro": darken → zoom into portrait → highlight reel from resume facts → fade back.
  */
 export default function PlayIntro({ onClose }: { onClose: () => void }) {
   useScrollLock(true);
@@ -35,12 +34,12 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
     });
     progress.set(0);
   }, [progress]);
+
   const prev = useCallback(() => {
     setIndex((i) => Math.max(0, i - 1));
     progress.set(0);
   }, [progress]);
 
-  // one clock drives both the active progress bar and auto-advance, so pause is exact
   useEffect(() => {
     if (phase !== 'reel' || paused) return;
     let raf = 0;
@@ -92,13 +91,12 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
       aria-modal="true"
       aria-label="Intro highlight reel"
     >
-      {/* Zoom into the portrait */}
       <motion.div
         className="absolute inset-0 flex items-end justify-center"
         initial={{ scale: 1, opacity: 1 }}
         animate={phase === 'zoom' ? { scale: [1, 1.08, 2.6], opacity: [0.9, 1, 0] } : { opacity: 0.1, scale: 1.25, filter: 'blur(4px)' }}
         transition={{ duration: phase === 'zoom' ? 1.7 : 1.2, ease: [0.7, 0, 0.2, 1], times: phase === 'zoom' ? [0, 0.3, 1] : undefined }}
-        style={{ transformOrigin: '50% 30%' }}
+        style={{ transformOrigin: '50% 25%' }}
       >
         <img
           src={profile.portrait.src}
@@ -110,7 +108,6 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
       </motion.div>
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(120,10,25,0.35),transparent_70%)]" />
 
-      {/* progress bars */}
       {phase !== 'zoom' && (
         <div className="absolute inset-x-0 top-0 z-20 flex gap-1.5 px-4 pt-4 sm:px-10 sm:pt-6">
           {introSlides.map((s, i) => (
@@ -124,7 +121,6 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
         </div>
       )}
 
-      {/* reel */}
       <div className="relative z-10 flex h-full items-center justify-center px-6 text-center">
         <AnimatePresence mode="wait">
           {phase === 'reel' && (
@@ -181,7 +177,6 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
         </AnimatePresence>
       </div>
 
-      {/* tap zones (mobile-friendly) */}
       {phase === 'reel' && (
         <>
           <button type="button" aria-label="Previous highlight" className="absolute inset-y-0 left-0 z-[5] w-1/4" onClick={prev} />
@@ -189,7 +184,6 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
         </>
       )}
 
-      {/* controls */}
       <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-8">
         <div className="flex items-center gap-2">
           {phase === 'reel' && (

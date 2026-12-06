@@ -14,16 +14,16 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
   const opacity = useTransform(scrollYProgress, [0.1, 0.9], [0, 1]);
 
   const ctas = [
-    { label: "Let's Build", href: `mailto:${profile.email}?subject=${encodeURIComponent("Let's build something")}`, primary: true, cursor: 'play' },
+    { label: "Let's Connect", href: `mailto:${profile.email}?subject=${encodeURIComponent('Java Backend / Software Developer Opportunity')}`, primary: true, cursor: 'play' },
     { label: 'LinkedIn', href: profile.links.linkedin, cursor: 'link' },
     { label: 'GitHub', href: profile.links.github, cursor: 'link' },
-    { label: 'Email', href: `mailto:${profile.email}`, cursor: 'link' },
+    { label: profile.phone, href: `tel:${profile.phone.replace(/\s+/g, '')}`, cursor: 'link' },
   ];
 
   return (
     <section id="contact" ref={ref} className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(229,19,43,0.18),transparent_70%)]" />
-      <Particles count={36} />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(225,29,72,0.18),transparent_70%)]" />
+      <Particles count={36} color="251,113,133" />
 
       <motion.p
         className="relative mb-6 text-[11px] font-bold uppercase tracking-[0.5em] text-crimson-2"
@@ -48,7 +48,8 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
         transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
       >
         <p className="font-sans text-2xl font-semibold tracking-[0.2em] text-bone sm:text-3xl">{profile.displayName.toUpperCase()}</p>
-        <p className="mt-2 text-xs font-semibold tracking-[0.4em] text-mist sm:text-sm">{profile.role.toUpperCase()}</p>
+        <p className="mt-2 text-xs font-semibold tracking-[0.26em] text-mist sm:text-sm">{profile.role.toUpperCase()}</p>
+        <p className="mt-2 text-xs text-smoke">{profile.location} · {profile.email}</p>
       </motion.div>
 
       <motion.div
@@ -67,12 +68,12 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
                 rel={c.href.startsWith('http') ? 'noreferrer' : undefined}
                 data-cursor={c.cursor}
                 className={`flex min-h-12 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-[0.12em] transition ${
-                  c.primary ? 'bg-crimson text-white shadow-[0_0_50px_rgba(229,19,43,0.5)] hover:bg-crimson-2' : 'border border-white/25 text-bone hover:border-bone hover:bg-white/10'
+                  c.primary ? 'bg-crimson text-white shadow-[0_0_50px_rgba(225,29,72,0.45)] hover:bg-crimson-2' : 'border border-white/25 text-bone hover:border-bone hover:bg-white/10'
                 }`}
               >
                 {c.primary && <span>▶</span>}
-                {c.label.toUpperCase()}
-                {!c.primary && <span className="text-mist">↗</span>}
+                {c.label}
+                {c.href.startsWith('http') && <span className="text-mist">↗</span>}
               </a>
             </Magnetic>
           </motion.div>
@@ -93,7 +94,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
           <SeriesMark />
         </div>
         <p className="text-[11px] leading-relaxed text-smoke">
-          © {new Date().getFullYear()} {profile.displayName}. A personal, streaming-inspired portfolio — not affiliated with any streaming service.
+          © {new Date().getFullYear()} {profile.displayName} · {profile.location}. A personal, streaming-inspired portfolio.
         </p>
       </footer>
     </section>
